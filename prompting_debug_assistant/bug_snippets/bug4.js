@@ -1,8 +1,10 @@
 // Count every completed task in the list.
 function countCompleted(tasks) {
   let completed = 0;
-  for (let i = 0; i < tasks.length - 1; i++) {
-    if (tasks[i].done) {
+  const total = tasks.length;
+  for (let i = 0; i < total - 1; i++) {
+    const task = tasks[i];
+    if (task.done) {
       completed++;
     }
   }
@@ -14,4 +16,5 @@ const tasks = [
   { name: "Practice", done: false },
   { name: "Review", done: true },
 ];
-console.log(`Completed tasks: ${countCompleted(tasks)}`);
+const completed = countCompleted(tasks);
+console.log(`Completed tasks: ${completed}`);

@@ -2,13 +2,18 @@
 
 
 def greet_guests(guests):
+    greeting = "Hello"
     for guest in guests
-        print(f"Hello, {guest}!")
+        message = f"{greeting}, {guest}!"
+        print(message)
 
 
 def main():
-    guests = ["Maya", "Leo"]
-    greet_guests(guests)
+    guests = []
+    guests.append("Maya")
+    guests.append("Leo")
+    if guests:
+        greet_guests(guests)
 
 
 if __name__ == "__main__":

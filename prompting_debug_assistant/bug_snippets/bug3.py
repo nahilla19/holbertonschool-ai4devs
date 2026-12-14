@@ -2,14 +2,18 @@
 
 
 def average_score(scores):
-    total = sum(scores)
+    total = 0
+    for score in scores:
+        total += score
     count = len(scores)
     return total / count
 
 
 def main():
     scores = []
-    print(f"Average score: {average_score(scores)}")
+    label = "Average score"
+    result = average_score(scores)
+    print(f"{label}: {result}")
 
 
 if __name__ == "__main__":
