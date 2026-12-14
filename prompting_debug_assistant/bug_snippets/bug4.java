@@ -1,5 +1,5 @@
 // Calculate the fraction of a reading goal that is complete.
-public class Bug5 {
+public class bug4 {
     static double completionFraction(int pagesRead, int goal) {
         return pagesRead / goal;
     }
