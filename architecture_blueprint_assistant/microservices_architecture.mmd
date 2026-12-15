@@ -1,0 +1,16 @@
+graph TD
+    A[Frontend App] --> B[API Gateway]
+    B --> C[Authentication Service]
+    B --> D[Ride Listings Service]
+    B --> E[Ride Matching Service]
+    B --> F[Seat Requests Service]
+    B --> G[Messaging Service]
+    B --> H[Notification Service]
+    B --> I[Profiles and Administration Service]
+    D -->|Ride changes| E
+    D -->|Capacity and schedule changes| F
+    E -->|Check availability| F
+    F -->|Request and cancellation updates| H
+    D -->|Schedule changes and cancellations| H
+    G -->|New message updates| H
+    G -->|Check ride participation| F
