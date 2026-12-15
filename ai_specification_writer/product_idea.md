@@ -4,7 +4,7 @@
 
 Make daily commuting more affordable and sustainable by connecting people who can share rides along compatible routes. Carpool Connect helps commuters fill empty seats, split travel costs, and reduce the number of cars on the road.
 
-## Primary Users and Their Needs
+## Users
 
 - **Drivers** need an easy way to offer available seats, find passengers traveling along their route, and share fuel and travel costs.
 - **Passengers** need a convenient, reliable way to find affordable rides that match their destinations and schedules.
