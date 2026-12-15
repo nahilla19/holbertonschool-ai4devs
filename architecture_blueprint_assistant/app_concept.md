@@ -1,6 +1,6 @@
 # Application Concept – Carpool Connect
 
-## Application
+## Application overview
 
 Carpool Connect helps commuters share rides along compatible routes and schedules. Drivers can fill available seats and share travel costs, while passengers can find affordable rides. By making recurring carpools easier to arrange, the application aims to reduce the number of cars on the road.
 
