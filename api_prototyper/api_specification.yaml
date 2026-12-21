@@ -28,7 +28,7 @@ paths:
               properties:
                 sku: {type: string, pattern: '\S'}
                 name: {type: string, pattern: '\S'}
-                price: {type: number, minimum: 0, exclusiveMinimum: true}
+                price: {type: number, minimum: 0.01}
                 reorderThreshold: {type: integer, minimum: 0}
       responses:
         '201': {description: Product created}
@@ -67,7 +67,7 @@ paths:
               additionalProperties: false
               properties:
                 name: {type: string, pattern: '\S'}
-                price: {type: number, minimum: 0, exclusiveMinimum: true}
+                price: {type: number, minimum: 0.01}
                 reorderThreshold: {type: integer, minimum: 0}
       responses:
         '200': {description: Product updated}
