@@ -1,0 +1,151 @@
+openapi: 3.0.3
+info:
+  title: Inventory API
+  version: 1.0.0
+  description: Track inventory. Each authenticated user may make 100 requests per minute.
+security:
+  - bearerAuth: []
+paths:
+  /products:
+    get:
+      summary: List active products
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200': {description: Page of products}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      summary: Create a product with zero stock
+      description: Inventory staff only. A duplicate SKU returns 409.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, name, price, reorderThreshold]
+              properties:
+                sku: {type: string, pattern: '\S'}
+                name: {type: string, pattern: '\S'}
+                price: {type: number, minimum: 0, exclusiveMinimum: true}
+                reorderThreshold: {type: integer, minimum: 0}
+      responses:
+        '201': {description: Product created}
+        default: {$ref: '#/components/responses/Error'}
+  /products/search:
+    get:
+      summary: Search active products by name or SKU
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: {type: string, pattern: '\S'}
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200': {description: Page of matching products}
+        default: {$ref: '#/components/responses/Error'}
+  /products/{productId}:
+    parameters:
+      - $ref: '#/components/parameters/ProductId'
+    get:
+      summary: Retrieve a product by ID
+      responses:
+        '200': {description: Product found}
+        default: {$ref: '#/components/responses/Error'}
+    patch:
+      summary: Update a product
+      description: Inventory staff only.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              additionalProperties: false
+              properties:
+                name: {type: string, pattern: '\S'}
+                price: {type: number, minimum: 0, exclusiveMinimum: true}
+                reorderThreshold: {type: integer, minimum: 0}
+      responses:
+        '200': {description: Product updated}
+        default: {$ref: '#/components/responses/Error'}
+    delete:
+      summary: Archive a product without deleting its stock history
+      description: Inventory staff only.
+      responses:
+        '204': {description: Product archived}
+        default: {$ref: '#/components/responses/Error'}
+  /products/{productId}/stock-movements:
+    parameters:
+      - $ref: '#/components/parameters/ProductId'
+    get:
+      summary: List stock movements, including for archived products
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200': {description: Page of stock movements}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      summary: Record incoming or outgoing stock
+      description: Inventory staff only. Apply movements atomically. Return 409 if the product is archived or the movement would make stock negative.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [direction, quantity]
+              properties:
+                direction: {type: string, enum: [incoming, outgoing]}
+                quantity: {type: integer, minimum: 1}
+      responses:
+        '201': {description: Stock movement recorded}
+        default: {$ref: '#/components/responses/Error'}
+  /reports/low-stock:
+    get:
+      summary: List active products at or below their reorder thresholds
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200': {description: Page of low-stock products}
+        default: {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    ProductId:
+      in: path
+      name: productId
+      required: true
+      schema: {type: integer, minimum: 1}
+    Page:
+      in: query
+      name: page
+      schema: {type: integer, minimum: 1, default: 1}
+    Limit:
+      in: query
+      name: limit
+      schema: {type: integer, minimum: 1, maximum: 100, default: 10}
+  responses:
+    Error:
+      description: '400 invalid input; 401 invalid or missing token; 403 insufficient permissions; 404 not found; 409 conflict; 429 rate limit exceeded; 500 server error.'
+      headers:
+        Retry-After:
+          description: Number of seconds to wait after a 429 response.
+          schema: {type: integer, minimum: 1}
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [code, message]
+            properties:
+              code: {type: string}
+              message: {type: string}
